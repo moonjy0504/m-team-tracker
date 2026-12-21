@@ -1,0 +1,33 @@
+name: 금액
+description: 매출 건을 등록합니다.
+title: "[금액] "
+labels: ["type:금액", "금액:Pending"]
+body:
+  - type: input
+    id: customer
+    attributes:
+      label: 고객사
+      placeholder: 예) A은행
+  - type: dropdown
+    id: category
+    attributes:
+      label: 카테고리
+      options:
+        - Presales
+        - 프로젝트(납품)
+        - MA
+        - WA
+    validations:
+      required: true
+  - type: input
+    id: revenue
+    attributes:
+      label: 매출 (백만원)
+      placeholder: 숫자만 입력
+    validations:
+      required: true
+  - type: input
+    id: profit
+    attributes:
+      label: 매출(이익)
+      placeholder: 숫자만 입력
