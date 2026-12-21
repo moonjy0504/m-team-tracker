@@ -1,4 +1,4 @@
-name: 금액
+name: 금액 정보
 description: 매출 건을 등록합니다.
 title: "[금액] "
 labels: ["type:금액", "금액:Pending"]
