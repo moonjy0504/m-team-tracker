@@ -48,7 +48,7 @@ body:
   - type: input
     id: contact
     attributes:
-      label: 연락처
+      label: 담당자 성함/연락처
   - type: input
     id: address
     attributes:
