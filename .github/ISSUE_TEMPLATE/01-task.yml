@@ -1,4 +1,4 @@
-name: 일감
+name: 일감 정보
 description: 고객사 일감(이슈·요청)을 등록합니다.
 title: "[일감] "
 labels: ["type:일감", "상태:시작되지 않음"]
