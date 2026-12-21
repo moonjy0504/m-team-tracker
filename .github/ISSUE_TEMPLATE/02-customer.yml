@@ -1,6 +1,5 @@
 name: 고객사 정보
 description: 고객사(프로젝트)를 등록합니다.
-title: ""
 labels: ["type:고객사"]
 body:
   - type: markdown
