@@ -1,0 +1,56 @@
+name: 고객사
+description: 고객사(프로젝트)를 등록합니다. 등록하면 "고객사:<이름>" 라벨이 만들어집니다.
+title: ""
+labels: ["type:고객사"]
+body:
+  - type: markdown
+    attributes:
+      value: "제목에는 고객사 이름만 입력하세요. (예: A은행)"
+  - type: dropdown
+    id: category
+    attributes:
+      label: 구분
+      options:
+        - 프로젝트(납품)
+        - MA
+        - Presales
+        - WA
+    validations:
+      required: true
+  - type: dropdown
+    id: products
+    attributes:
+      label: 제품
+      multiple: true
+      options:
+        - EDR
+        - WK
+        - MI
+        - WSG
+        - WSGDLP
+        - PF
+        - P8(Discover)
+        - P7(Discover)
+        - P6(Discover)
+        - P6DLP
+        - P8DLP
+        - P7DLP
+        - S4
+  - type: input
+    id: project_start
+    attributes:
+      label: 프로젝트 시작일
+      placeholder: YYYY-MM-DD
+  - type: input
+    id: project_end
+    attributes:
+      label: 프로젝트 종료일
+      placeholder: YYYY-MM-DD
+  - type: input
+    id: contact
+    attributes:
+      label: 연락처
+  - type: input
+    id: address
+    attributes:
+      label: 주소
