@@ -1,0 +1,64 @@
+name: 이슈 자동 라벨
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const labels = (issue.labels || []).map(l => l.name);
+            const body = issue.body || '';
+
+            // 이슈 폼 본문("### 항목\n\n값")을 { 항목: 값 } 으로 변환
+            const fields = {};
+            const re = /^###\s+(.+?)\s*\n+([\s\S]*?)(?=\n###\s|$)/gm;
+            let m;
+            while ((m = re.exec(body)) !== null) {
+              const v = m[2].trim();
+              fields[m[1].trim()] = v === '_No response_' ? '' : v;
+            }
+
+            const ensureLabel = async (name, color, description = '') => {
+              try {
+                await github.rest.issues.getLabel({ ...context.repo, name });
+              } catch (e) {
+                if (e.status !== 404) throw e;
+                await github.rest.issues.createLabel({ ...context.repo, name, color, description });
+              }
+            };
+
+            const add = [];
+
+            if (labels.includes('type:고객사')) {
+              const name = issue.title.trim();
+              if (name) {
+                await ensureLabel(`고객사:${name}`, '1d76db', '고객사');
+                add.push(`고객사:${name}`);
+              }
+              if (fields['구분']) add.push(`구분:${fields['구분']}`);
+              (fields['제품'] || '').split(',').map(s => s.trim()).filter(Boolean)
+                .forEach(p => add.push(`제품:${p}`));
+            }
+
+            if (labels.includes('type:일감') || labels.includes('type:금액')) {
+              const customer = (fields['고객사'] || '').trim();
+              if (customer) {
+                await ensureLabel(`고객사:${customer}`, '1d76db', '고객사');
+                add.push(`고객사:${customer}`);
+              }
+              if (fields['카테고리']) add.push(`구분:${fields['카테고리']}`);
+            }
+
+            const toAdd = [...new Set(add)].filter(l => !labels.includes(l));
+            if (toAdd.length) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: toAdd });
+            }
